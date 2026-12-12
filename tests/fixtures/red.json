@@ -1,0 +1,93 @@
+{
+  "ok": true,
+  "mint": "8bhYJBhqYjZnSLApc5ApkQAZq8S3gxzCA9hQc3qVpump",
+  "token": {
+    "name": "mayaworld",
+    "symbol": "mayaworld",
+    "decimals": 6,
+    "imageUrl": "https://assets.geckoterminal.com/xuxgdo9vglnjqvub37nvp3d548mq"
+  },
+  "amountUsd": 500,
+  "market": {
+    "priceUsd": 2.259015845e-06,
+    "liquidityUsd": 2112.1082,
+    "volume24hUsd": 59207.4614127515,
+    "buys24h": 1045,
+    "sells24h": 911,
+    "gtScore": 53.35064935064935,
+    "poolCreatedAt": "2026-12-12T01:31:40Z"
+  },
+  "marketSource": "CoinGecko API",
+  "checks": [
+    {
+      "id": "mint-authority",
+      "level": "green",
+      "title": "Mint authority is revoked",
+      "detail": "Nobody can print more units.",
+      "source": "Solana RPC"
+    },
+    {
+      "id": "freeze-authority",
+      "level": "green",
+      "title": "Freeze authority is revoked",
+      "detail": "Nobody can freeze your balance.",
+      "source": "Solana RPC"
+    },
+    {
+      "id": "liquidity",
+      "level": "red",
+      "title": "Only $2,112 of liquidity",
+      "detail": "In the largest pool. Selling back may move the price hard, or fail.",
+      "source": "CoinGecko API"
+    },
+    {
+      "id": "age",
+      "level": "amber",
+      "title": "Pool is 6 hours old",
+      "detail": "New pools carry the highest risk of abandonment.",
+      "source": "CoinGecko API"
+    },
+    {
+      "id": "cost",
+      "level": "red",
+      "title": "Buying $500 costs ~26.3% over the market price",
+      "detail": "Your own size moves the pool by 26.3% (Jupiter's estimate); the route is 36.7% above the listed price.",
+      "source": "Jupiter Quote API"
+    },
+    {
+      "id": "concentration",
+      "level": "red",
+      "title": "Top 10 wallets hold 82.4%",
+      "detail": "A handful of wallets can sell on you at once.",
+      "source": "CoinGecko API (Analyst)"
+    }
+  ],
+  "verdict": "red",
+  "passed": 2,
+  "cost": {
+    "amountUsd": 500,
+    "expectedTokens": 221335322.24073443,
+    "quotedTokens": 161949856.007819,
+    "overheadPct": 36.66904540504703,
+    "priceImpactPct": 26.251177258636112,
+    "effectivePct": 26.251177258636112,
+    "basis": "impact"
+  },
+  "degraded": [],
+  "sources": [
+    {
+      "name": "CoinGecko API",
+      "url": "https://api.coingecko.com/api/v3/onchain/networks/solana/tokens/8bhYJBhqYjZnSLApc5ApkQAZq8S3gxzCA9hQc3qVpump/info"
+    },
+    {
+      "name": "Jupiter Quote API",
+      "url": "https://lite-api.jup.ag/swap/v1/quote"
+    },
+    {
+      "name": "Solana RPC",
+      "url": "https://solana-rpc.publicnode.com"
+    }
+  ],
+  "fetchedAt": "2026-12-12T08:20:31.008Z",
+  "timingMs": 443
+}

@@ -1,0 +1,31 @@
+{
+  "name": "swapxray",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "check": "vue-tsc --noEmit",
+    "test": "vitest run",
+    "build": "vite build",
+    "deploy": "npm run check && npm test && npm run build && cf deploy"
+  },
+  "dependencies": {
+    "hono": "^4.10.0",
+    "vue": "^3.5.46"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.0-rc.7",
+    "@cloudflare/workers-types": "^5.20261129.1",
+    "@solana/web3.js": "^3.2.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-vue": "^6.0.11",
+    "@vue/test-utils": "^2.6.0",
+    "cf": "^1.0.0-rc.6",
+    "happy-dom": "^21.0.4",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.3.14"
+  }
+}

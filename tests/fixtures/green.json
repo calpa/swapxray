@@ -1,0 +1,86 @@
+{
+  "ok": true,
+  "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+  "token": {
+    "name": "Bonk",
+    "symbol": "Bonk",
+    "decimals": 5,
+    "imageUrl": "https://coin-images.coingecko.com/coins/images/28600/large/bonk.jpg?1696527587"
+  },
+  "amountUsd": 1000,
+  "market": {
+    "priceUsd": 1.912472522e-06,
+    "liquidityUsd": 191409.6827,
+    "volume24hUsd": 85953.0906833337,
+    "buys24h": 417,
+    "sells24h": 514,
+    "gtScore": 54.51208441558442,
+    "poolCreatedAt": "2026-05-01T01:08:20Z"
+  },
+  "marketSource": "CoinGecko API",
+  "checks": [
+    {
+      "id": "mint-authority",
+      "level": "green",
+      "title": "Mint authority is revoked",
+      "detail": "Nobody can print more units.",
+      "source": "Solana RPC"
+    },
+    {
+      "id": "freeze-authority",
+      "level": "green",
+      "title": "Freeze authority is revoked",
+      "detail": "Nobody can freeze your balance.",
+      "source": "Solana RPC"
+    },
+    {
+      "id": "liquidity",
+      "level": "green",
+      "title": "$191,410 of liquidity",
+      "detail": "Enough for most retail sizes.",
+      "source": "CoinGecko API"
+    },
+    {
+      "id": "cost",
+      "level": "green",
+      "title": "Buying $1,000 costs ~0.27% over the market price",
+      "detail": "Close to the market price.",
+      "source": "Jupiter Quote API"
+    },
+    {
+      "id": "concentration",
+      "level": "green",
+      "title": "Top 10 wallets hold 40.4%",
+      "detail": "Spread across many holders.",
+      "source": "CoinGecko API (Analyst)"
+    }
+  ],
+  "verdict": "green",
+  "passed": 5,
+  "cost": {
+    "amountUsd": 1000,
+    "expectedTokens": 522883329.5624208,
+    "quotedTokens": 524215800,
+    "overheadPct": -0.25418357050268625,
+    "priceImpactPct": 0.2740796588678079,
+    "effectivePct": 0.2740796588678079,
+    "basis": "impact"
+  },
+  "degraded": [],
+  "sources": [
+    {
+      "name": "CoinGecko API",
+      "url": "https://api.coingecko.com/api/v3/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info"
+    },
+    {
+      "name": "Jupiter Quote API",
+      "url": "https://lite-api.jup.ag/swap/v1/quote"
+    },
+    {
+      "name": "Solana RPC",
+      "url": "https://solana-rpc.publicnode.com"
+    }
+  ],
+  "fetchedAt": "2026-12-12T08:20:31.361Z",
+  "timingMs": 58
+}
