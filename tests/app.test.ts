@@ -46,8 +46,10 @@ describe("SwapXray 前端", () => {
 		const cost = redReport.cost!;
 		expect(text).toContain(`${cost.effectivePct!.toFixed(1)}%`);
 		expect(text).toContain(`${cost.priceImpactPct!.toFixed(1)}%`);
-		expect(text).toContain("Data provided by CoinGecko");
-		expect(wrapper.find('a[href="https://www.coingecko.com/en/api"]').exists()).toBe(true);
+		expect(text).toContain("Data powered by");
+		const attribution = wrapper.find('a[href="https://www.coingecko.com/en/api/"]');
+		expect(attribution.exists()).toBe(true);
+		expect(attribution.find('img[src="/brand/coingecko-api-lockup.svg"]').exists()).toBe(true);
 		expect(text).toContain("not CoinGecko fields");
 		expect(text).toContain("Not financial advice");
 	});
