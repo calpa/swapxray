@@ -6,8 +6,8 @@ import { formatUsd, isSolanaAddress } from "@/format";
 const PRESETS = [100, 500, 1000, 5000] as const;
 // 範例代幣：給沒有錢包、手上也沒有地址的人一個起點。紅燈的是一支新的 pump.fun 代幣，綠燈的是 BONK。
 const EXAMPLES = [
-	{ label: "a red light", mint: "8bhYJBhqYjZnSLApc5ApkQAZq8S3gxzCA9hQc3qVpump" },
-	{ label: "a green light", mint: "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263" },
+	{ label: "a new token", mint: "8bhYJBhqYjZnSLApc5ApkQAZq8S3gxzCA9hQc3qVpump" },
+	{ label: "BONK", mint: "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263" },
 ] as const;
 
 
