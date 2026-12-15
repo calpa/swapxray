@@ -1,5 +1,10 @@
 {
   "name": "swapxray",
+  "version": "1.0.0",
+  "description": "See the true cost before you swap a long-tail Solana token: a red/yellow/green light on CoinGecko onchain data, a live Jupiter quote, and mint and freeze authorities read from the chain.",
+  "license": "MIT",
+  "repository": "github:calpa/swapxray",
+  "homepage": "https://swapxray.calpa.me",
   "type": "module",
   "private": true,
   "scripts": {
