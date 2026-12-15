@@ -86,7 +86,7 @@ With an Analyst key the Worker switches to `pro-api.coingecko.com` automatically
 
 Cache times: token info and on-chain permissions 10 minutes, pool prices 2 minutes, holder concentration 10 minutes, a quote 30 seconds, a wallet's token list 30 seconds. A lookup that failed is not retried for 20 seconds. The report itself is never cached: every request asks again.
 
-Data provided by [CoinGecko](https://www.coingecko.com/en/api).
+Data powered by [CoinGecko API](https://www.coingecko.com/en/api/), as its attribution guide asks: the card shows the text beside CoinGecko's own lockup, unaltered, from its brand kit.
 
 ## ◎ How Solana is used
 
@@ -139,4 +139,4 @@ Vue 3, Tailwind 4, Vite, Hono on a Cloudflare Worker, TypeScript end to end. Tes
 
 ## 📄 License
 
-[MIT](LICENSE). Data provided by [CoinGecko](https://www.coingecko.com/en/api).
+[MIT](LICENSE). Data powered by [CoinGecko API](https://www.coingecko.com/en/api/).
