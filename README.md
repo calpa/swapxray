@@ -1,12 +1,38 @@
-# SwapXray
+<div align="center">
+
+# 🔦 SwapXray
 
 **See the true cost before you swap any long-tail Solana token.**
 
-Paste a token address, say how much you want to buy, and get a red, yellow, or green light in about a second: whether the token owner can still print or freeze, how much liquidity is really there, who holds the supply, and how far above the market price your specific trade would land.
+Paste a token address, say how much you want to buy, and get a red, yellow, or green light in about a second:
+whether the token owner can still print or freeze, how much liquidity is really there, who holds the supply,
+and how far above the market price your specific trade would land.
+
+[![Live demo](https://img.shields.io/badge/live-swapxray.calpa.me-0ea5a4?style=flat-square)](https://swapxray.calpa.me)
+[![License: MIT](https://img.shields.io/badge/license-MIT-22c55e?style=flat-square)](LICENSE)
+[![Tests](https://img.shields.io/badge/tests-46%20passing-7c3aed?style=flat-square)](tests)
+[![CoinGecko API](https://img.shields.io/badge/CoinGecko-onchain%20%2B%20Analyst-8dc63f?style=flat-square)](https://www.coingecko.com/en/api)
+[![Solana](https://img.shields.io/badge/Solana-RPC%20%C2%B7%20Jupiter%20%C2%B7%20Actions-9945ff?style=flat-square&logo=solana)](https://solana.com)
+[![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-f38020?style=flat-square&logo=cloudflareworkers)](https://workers.cloudflare.com)
+[![Vue 3](https://img.shields.io/badge/Vue-3-42b883?style=flat-square&logo=vuedotjs)](https://vuejs.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-end%20to%20end-3178c6?style=flat-square&logo=typescript)](https://www.typescriptlang.org)
 
 Built for the [Long Tail hackathon](https://superteam.fun/earn/hackathon/long-tail/) (CoinGecko API × Superteam Solana), Consumer Apps track.
 
-Live: **https://swapxray.calpa.me**
+</div>
+
+**Try it without a wallet:** [a red light](https://swapxray.calpa.me/?mint=8bhYJBhqYjZnSLApc5ApkQAZq8S3gxzCA9hQc3qVpump&usd=500) · [a green light](https://swapxray.calpa.me/?mint=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263&usd=1000)
+
+## ✨ What it does
+
+- 🚦 **One answer, not a dashboard.** A red, yellow, or green light with the two or three lines that produced it, in plain words.
+- 💸 **What your trade costs.** Not a spreadsheet estimate: a live Jupiter quote for the amount you typed, in USDC.
+- 🔒 **Permissions read from the chain.** Mint and freeze authorities of the mint account itself, for SPL Token and Token-2022.
+- 🧮 **Deterministic.** Fixed thresholds, no language model in the loop: the same numbers always produce the same card.
+- 🙅 **No false green.** A source that does not answer never turns the light green; the card says "NOT SURE" and lists what is missing.
+- ⛓️ **Every X-ray is a Solana Action (Blink).** The verdict can be stored on-chain as one memo instruction that the user signs. No tokens move.
+
+## 📸 Screenshots
 
 | A brand-new token, $500 | An established token, $1,000 |
 | --- | --- |
@@ -19,7 +45,19 @@ Live: **https://swapxray.calpa.me**
 
 </details>
 
-## How it works
+## 🧠 How it works
+
+```mermaid
+flowchart LR
+  U[Paste a token address] --> W[Worker]
+  W --> CG[CoinGecko onchain API]
+  W --> RPC[Solana RPC]
+  W --> J[Jupiter quote]
+  CG --> R[Fixed rules]
+  RPC --> R
+  J --> R
+  R --> L[Red / yellow / green light]
+```
 
 Every verdict is arithmetic with fixed thresholds. There is no language model in the loop, so the same numbers always produce the same card, and every line on the card names the source it came from.
 
@@ -32,24 +70,32 @@ Every verdict is arithmetic with fixed thresholds. There is no language model in
 
 A source that does not answer never turns the light green. Green requires both authorities, liquidity, the cost of this trade, and (with an Analyst key) holder concentration to be present and clean; if any of them is missing, the card says "NOT SURE" and lists what is missing. A red or yellow finding still shows when other sources are missing.
 
-## How the CoinGecko API is used
+Two numbers, two meanings: the card's cost line is the **estimated price impact** of your own trade, and it is labelled as such when Jupiter reports no price impact and the quote is compared with the listed price instead. The separate **route** line is the quote against the listed market price, for the case where the route itself is expensive while your size barely moves the pool.
+
+## 🪙 How the CoinGecko API is used
 
 The CoinGecko onchain API is the primary source for market data: `/onchain/networks/solana/tokens/{address}/info` (name, symbol, decimals, GeckoTerminal score, the two authority fields) and `/pools` (price, liquidity, volume, buys vs sells, pool age), plus the Analyst-only `/top_holders`. The token price comes from the largest pool that lists the token, taken from whichever side of the pool the token is on. Calls go out from the server side only, the key never reaches the browser, and a redirect is never followed.
+
+| Endpoint | Plan | What SwapXray takes from it |
+| --- | --- | --- |
+| `/onchain/networks/solana/tokens/{address}/info` | free | Name, symbol, decimals, GeckoTerminal score, the two authority fields (used only when the RPC does not answer) |
+| `/onchain/networks/solana/tokens/{address}/pools` | free | Price, liquidity, 24h volume, buys vs sells, pool age, from the largest pool that lists the token |
+| `/onchain/networks/solana/tokens/{address}/top_holders` | Analyst | The share held by the top 10 wallets |
 
 With an Analyst key the Worker switches to `pro-api.coingecko.com` automatically and the holder concentration check switches on. Without one it runs on the free public endpoints and falls back to GeckoTerminal and DexScreener when they do not answer. In that case the card labels the market numbers with the source that actually answered. CoinGecko does not track liquidity events for Solana pools, so there is no drain check.
 
 Cache times: token info and on-chain permissions 10 minutes, pool prices 2 minutes, holder concentration 10 minutes, a quote 30 seconds, a wallet's token list 30 seconds. A lookup that failed is not retried for 20 seconds. The report itself is never cached: every request asks again.
 
-Data by CoinGecko API.
+Data provided by [CoinGecko](https://www.coingecko.com/en/api).
 
-## How Solana is used
+## ◎ How Solana is used
 
 - **On-chain permissions, read directly.** The Worker calls `getAccountInfo` on the mint and reads `mintAuthority` and `freezeAuthority` itself, for both SPL Token and Token-2022 mints (most new pump.fun tokens are Token-2022). A field that is missing or malformed counts as unknown, never as revoked.
 - **A real swap quote.** The cost line is a Jupiter quote for your size in USDC, not a spreadsheet estimate.
 - **Wallet connection, read-only.** Connect a wallet and SwapXray lists the SPL tokens that address holds (via `getTokenAccountsByOwner`) so you can X-ray one in a click. It never asks for a signature and never sends anything. This query is blocked on the free public RPCs when it comes from a Cloudflare Worker, so the live site needs an RPC that allows it (`RPC_URL`); without one the card says so and you can paste a token address instead.
 - **Solana Action (Blink).** Every X-ray has a Blink endpoint: `https://swapxray.calpa.me/api/actions/xray?mint=<address>&usd=<amount>`. It returns an Action that stores the verdict on-chain as a single memo instruction (no tokens move). The transaction is assembled by hand in the Worker: two accounts, one instruction, 64 zero bytes for the signature your wallet adds. The memo holds the verdict, an alphanumeric-only token symbol, the mint and the amount.
 
-## Run it locally
+## 🚀 Run it locally
 
 ```bash
 npm install
@@ -70,7 +116,7 @@ RPC_URL=          # Your own Solana RPC. Optional; falls back to public endpoint
 
 Deploy with `npm run deploy` (Cloudflare Worker with static assets). The deploy config reads the account id from `CLOUDFLARE_ACCOUNT_ID` when the CLI needs one.
 
-## API
+## 🔌 API
 
 | Route | What it does |
 | --- | --- |
@@ -80,13 +126,17 @@ Deploy with `npm run deploy` (Cloudflare Worker with static assets). The deploy 
 | `POST /api/actions/xray?mint=…&usd=…` | An unsigned memo transaction (`{"account": "<wallet>"}` in the body), for the wallet to sign |
 | `GET /api/health` | The configured CoinGecko plan, and whether each source answers |
 
-## What this is not
+## ⚠️ What this is not
 
 - Scores and verdicts are computed by SwapXray. They are not CoinGecko fields.
 - A green light means every critical check ran and found nothing alarming. It is not a recommendation, and it is not financial advice.
 - USDC and other issuer-controlled tokens legitimately keep their mint and freeze authorities, so they show up red or yellow here. SwapXray is built for long-tail tokens, where a retained authority is a warning.
 - Market data can lag. The cost shown is Jupiter's price impact, computed when the quote was made. When the quote lands far below the listed price, the card says the listing may be stale.
 
-## Stack
+## 🧱 Stack
 
 Vue 3, Tailwind 4, Vite, Hono on a Cloudflare Worker, TypeScript end to end. Tests cover every threshold in the rules, each critical source missing on its own, the parsing of RPC and CoinGecko responses (including malformed ones), and the byte layout of the memo transaction.
+
+## 📄 License
+
+[MIT](LICENSE). Data provided by [CoinGecko](https://www.coingecko.com/en/api).

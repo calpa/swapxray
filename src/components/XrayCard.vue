@@ -174,7 +174,7 @@ async function copyText(kind: "link" | "blink", text: string): Promise<void> {
 			</div>
 
 			<footer class="space-y-2 border-t border-border pt-4 text-xs leading-relaxed text-ink-soft">
-				<p class="text-sm font-medium text-ink">Data by CoinGecko API</p>
+				<a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-ink underline decoration-border underline-offset-2 hover:text-action">Data provided by CoinGecko</a>
 				<p class="text-sm">Scores and verdicts are computed by SwapXray. They are not CoinGecko fields. Not financial advice.</p>
 				<p v-if="report.sources.length > 0" class="break-words">
 					Sources:

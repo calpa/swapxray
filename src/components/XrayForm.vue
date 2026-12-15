@@ -4,6 +4,12 @@ import { computed, ref } from "vue";
 import { formatUsd, isSolanaAddress } from "@/format";
 
 const PRESETS = [100, 500, 1000, 5000] as const;
+// 範例代幣：給沒有錢包、手上也沒有地址的人一個起點。紅燈的是一支新的 pump.fun 代幣，綠燈的是 BONK。
+const EXAMPLES = [
+	{ label: "a red light", mint: "8bhYJBhqYjZnSLApc5ApkQAZq8S3gxzCA9hQc3qVpump" },
+	{ label: "a green light", mint: "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263" },
+] as const;
+
 
 const props = defineProps<{
 	mint: string;
@@ -43,6 +49,11 @@ function onMintInput(event: Event): void {
 function clearMint(): void {
 	emptyAttempted.value = false;
 	emit("update:mint", "");
+}
+
+function pickExample(mint: string): void {
+	emptyAttempted.value = false;
+	emit("update:mint", mint);
 }
 
 function onSliderInput(event: Event): void {
@@ -94,6 +105,18 @@ function onSubmit(): void {
 			</div>
 			<p v-if="hintMessage" id="mint-hint" role="status" class="mt-1.5 text-sm text-signal-red">
 				{{ hintMessage }}
+			</p>
+			<p class="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-ink-soft">
+				<span>No address at hand? Try</span>
+				<button
+					v-for="example in EXAMPLES"
+					:key="example.mint"
+					type="button"
+					class="cursor-pointer rounded-full border border-border bg-subtle px-2 py-0.5 font-medium text-ink hover:border-action"
+					@click="pickExample(example.mint)"
+				>
+					{{ example.label }}
+				</button>
 			</p>
 		</div>
 
