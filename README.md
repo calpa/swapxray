@@ -10,7 +10,7 @@ and how far above the market price your specific trade would land.
 
 [![Live demo](https://img.shields.io/badge/live-swapxray.calpa.me-0ea5a4?style=flat-square)](https://swapxray.calpa.me)
 [![License: MIT](https://img.shields.io/badge/license-MIT-22c55e?style=flat-square)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-46%20passing-7c3aed?style=flat-square)](tests)
+[![Tests](https://img.shields.io/badge/tests-vitest-7c3aed?style=flat-square&logo=vitest)](tests)
 [![CoinGecko API](https://img.shields.io/badge/CoinGecko-onchain%20%2B%20Analyst-8dc63f?style=flat-square)](https://www.coingecko.com/en/api)
 [![Solana](https://img.shields.io/badge/Solana-RPC%20%C2%B7%20Jupiter%20%C2%B7%20Actions-9945ff?style=flat-square&logo=solana)](https://solana.com)
 [![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-f38020?style=flat-square&logo=cloudflareworkers)](https://workers.cloudflare.com)
@@ -21,7 +21,7 @@ Built for the [Long Tail hackathon](https://superteam.fun/earn/hackathon/long-ta
 
 </div>
 
-**Try it without a wallet:** [a red light](https://swapxray.calpa.me/?mint=8bhYJBhqYjZnSLApc5ApkQAZq8S3gxzCA9hQc3qVpump&usd=500) · [a green light](https://swapxray.calpa.me/?mint=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263&usd=1000)
+**Try it without a wallet:** [a brand-new token](https://swapxray.calpa.me/?mint=8bhYJBhqYjZnSLApc5ApkQAZq8S3gxzCA9hQc3qVpump&usd=500) · [an established token](https://swapxray.calpa.me/?mint=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263&usd=1000)
 
 ## ✨ What it does
 
