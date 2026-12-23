@@ -15,7 +15,7 @@
     "deploy": "npm run check && npm test && npm run build && cf deploy"
   },
   "dependencies": {
-    "hono": "^4.10.0",
+    "hono": "^4.13.26",
     "vue": "^3.5.46"
   },
   "devDependencies": {
